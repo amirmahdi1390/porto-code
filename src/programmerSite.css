@@ -1,0 +1,657 @@
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+ html,
+  body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.programmer-site-page .container {
+  max-width: 1100px;
+  margin: auto;
+  height: 100%;
+}
+
+.programmer-site-page .text-center {
+  text-align: center;
+}
+
+.programmer-site-page a {
+  text-decoration: none;
+  color: #212529;
+}
+
+.programmer-site-page .lead {
+  font-size: 1.5rem;
+}
+
+.programmer-site-page .py-1 {
+  padding: 1rem 0;
+}
+
+.programmer-site-page .py-2 {
+  padding: 1.5rem 0;
+}
+
+.programmer-site-page .py-3 {
+  padding: 2rem 0;
+}
+
+.programmer-site-page .pt-1 {
+  padding-top: 1rem;
+}
+
+.programmer-site-page .pt-2 {
+  padding-top: 1.5rem;
+}
+
+.programmer-site-page .pt-3 {
+  padding-top: 2rem;
+}
+
+.programmer-site-page .pt-4 {
+  padding-top: 3rem;
+}
+
+ .programmer-site-page .my-1 {
+  margin: 1rem 0;
+}
+
+ .programmer-site-page .my-2 {
+  margin: 1.5rem 0;
+}
+
+ .programmer-site-page .my-3 {
+  margin: 2rem 0;
+}
+
+ .programmer-site-page .mt-1 {
+  margin-top: 1rem;
+}
+
+ .programmer-site-page .mt-2 {
+  margin-top: 1.5rem;
+}
+
+ .programmer-site-page .mt-3 {
+  margin-top: 2rem;
+}
+
+ .programmer-site-page .bottom-line {
+  height: 1px;
+  width: 3rem;
+  background: #212529;
+  margin: auto;
+}
+
+ .programmer-site-page .menu-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    
+}
+
+ .programmer-site-page .menu-wrap .toggler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    opacity: 0;
+}
+
+ .programmer-site-page .menu-wrap .hamburger {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    padding: 1rem;
+    display: flex;  
+    align-items: center;
+    justify-content: center;  
+}
+
+ .programmer-site-page .menu-wrap .hamburger > div {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+.programmer-site-page .menu-wrap .hamburger div{
+  box-shadow: 1px 1px 4px black!important;
+}
+.programmer-site-page .menu-wrap .hamburger > div::before,
+ .programmer-site-page .menu-wrap .hamburger > div::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -10px;
+    width: 90%;
+    height: 2.2px;
+    box-shadow: 1px 1px 4px black!important;
+    background: inherit;
+    transition: all 0.4s ease;
+}
+
+ .programmer-site-page .menu-wrap .hamburger > div::after {
+    top: 10px;
+}
+
+ .programmer-site-page .menu-wrap .toggler:checked + .hamburger > div {
+    transform: rotate(135deg);
+}
+
+.menu-wrap .toggler:checked + .hamburger > div::before,
+ .programmer-site-page .menu-wrap .toggler:checked + .hamburger > div::after {
+    top: 0;
+    transform: rotate(90deg);
+    width: 100%;
+}
+
+ .programmer-site-page .menu-wrap .toggler:checked:hover + .hamburger > div {
+    transform: rotate(225deg);
+}
+
+ .programmer-site-page .menu-wrap .toggler:checked ~ .menu {
+    visibility: visible;
+}
+
+ .programmer-site-page .menu-wrap .toggler:checked ~ .menu > div {
+    transform: scale(1);
+    transition-duration: var(--menu-speed);
+}
+
+ .programmer-site-page .menu-wrap .toggler:checked ~ .menu > div > div {
+    opacity: 1;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+ .programmer-site-page .menu-wrap .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+ .programmer-site-page .menu-wrap .menu > div {
+    background: var(--overlay-color);
+    border-radius: 50%;
+    width: 300vw;
+    height: 300vw;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0);
+    transition: all 0.4 ease;
+}
+
+ .programmer-site-page .menu-wrap .menu > div > div {
+    text-align: center;
+    max-width: 90vw;
+    max-height: 100vh;
+    opacity: 0;
+    transform: opacity 0.4s ease;
+}
+
+ .programmer-site-page .menu-wrap .menu > div > div > ul > li {
+    list-style: none;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+
+ .programmer-site-page .menu-wrap .menu > div > div > ul > li > a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+ .programmer-site-page .menu-wrap .menu > div > div > ul > li > a:hover {
+    color: var(--secondary-color);
+}
+
+ .programmer-site-page #home {
+  width: 100%;
+  height: 100vh;
+}
+
+ .programmer-site-page #home .showcase {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(black, rgba(0, 0, 0, 0.7)), url(https://images.unsplash.com/photo-1566738780863-f9608f88f3a9?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2378&q=80);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+ .programmer-site-page #home .showcase .showcase-content {
+  display: flex;
+  height: 100%;
+  justify-content: start;
+  align-items: center;
+}
+
+ .programmer-site-page #home .showcase .showcase-content .home-title {
+  font-family: 'Anton', sans-serif;
+  color: #dee2e6;
+}
+
+ .programmer-site-page #home .showcase .showcase-content .home-title h1 {
+  display: inline-block;
+  font-size: 9rem;
+  line-height: 1.2;
+  text-shadow: 0.5rem 0.5rem 3rem rgba(0, 0, 0, 0.7);
+  padding: 0;
+  transition: all 0.3s ease-out;
+}
+
+ .programmer-site-page #home .showcase .showcase-content .home-title h1:hover {
+  color: #e9ecef;
+  transform: translateY(-0.2rem);
+}
+
+ .programmer-site-page #home .showcase .showcase-content .home-title p {
+  display: inline-block;
+  font-size: 3rem;
+  text-shadow: 0.3rem 0.3rem 1rem rgba(0, 0, 0, 0.7);
+  transition: all 0.3s ease;
+}
+
+ .programmer-site-page #home .showcase .showcase-content .home-title p:hover {
+  color: #f8f9fa;
+  transform: translateX(0.2rem);
+}
+
+ .programmer-site-page #about {
+background: #f8f9fa;
+}
+
+ .programmer-site-page #about .about-title {
+  font-size: 2rem;
+}
+
+ .programmer-site-page #about .about-content {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+ .programmer-site-page #about .about-content .about-image {
+  width: 100%;
+}
+
+ .programmer-site-page #about .about-content .about-image img {
+  width: 100%;
+  box-shadow: 2px 0px 23px 0px rgba(0, 0, 0, 0.4);
+}
+
+ .programmer-site-page #about .about-content .about-text {
+  color: #212529;
+  border-left: 2px solid #343a40;
+  padding-left: 2rem;
+}
+
+ .programmer-site-page #about .about-content .about-text ul {
+  list-style: none;
+  font-size: 1.2rem;
+}
+
+ .programmer-site-page #about .about-content .about-text ul li {
+  transition: all 0.3s ease-in;
+}
+
+ .programmer-site-page #about .about-content .about-text ul li:hover {
+  transform: translateX(0.1rem);
+}
+
+ .programmer-site-page #skills {
+  background: #f8f9fa;
+}
+
+ .programmer-site-page #skills .skills-title {
+  font-size: 2rem;
+}
+
+ .programmer-site-page #skills .skills-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+ .programmer-site-page #skills .skills-content div h3 {
+  font-size: 1.5rem;
+  color: #212529;
+}
+
+ .programmer-site-page #skills .skills-content div div {
+  width: 100%;
+  height: 1rem;
+  border-radius: 3px;
+  background: #dee2e6;
+}
+
+ .programmer-site-page #timeline {
+  background: #f8f9fa;
+}
+
+ .programmer-site-page #timeline .timeline-title {
+  font-size: 2rem;
+}
+
+ .programmer-site-page #timeline .timeline-content ul li {
+  list-style: none;
+  position: relative;
+  width: 3px;
+  margin: 0 auto;
+  padding-top: 50px;
+  background: #dee2e6;
+}
+
+ .programmer-site-page #timeline .timeline-content ul li div {
+  position: relative;
+  bottom: 0;
+  width: 400px;
+  padding: 1rem;
+  transition: all 0.8s ease-in-out;
+  visibility: visible;
+  opacity: 1;
+}
+
+ .programmer-site-page #timeline .timeline-content ul li div h3 {
+  color:rgba(81, 106, 204, 1);
+}
+
+ .programmer-site-page #timeline .timeline-content ul li:nth-child(odd) div {
+  left: 20px;
+  transform: translate(100px, 0);
+}
+
+ .programmer-site-page #timeline .timeline-content ul li:nth-child(even) div {
+  text-align: right;
+  left: -414px;
+  transform: translate(-100px, 0);
+}
+
+ .programmer-site-page #timeline .timeline-content ul li::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 13px;
+  height: 13px;
+  background: rgba(81, 106, 204, 1);
+  border-radius: 50%;
+  transform: translate(-50%);
+}
+
+ .programmer-site-page #timeline .timeline-content ul li.show div {
+  transform: none;
+  visibility: visible;
+  opacity: 1;
+}
+
+ .programmer-site-page #work {
+  background: #f8f9fa;
+}
+
+ .programmer-site-page #work .work-title {
+  font-size: 2rem;
+}
+
+ .programmer-site-page #work .work-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+ .programmer-site-page #work .work-content div {
+  display: flex;
+  padding: 1rem;
+}
+
+ .programmer-site-page #work .work-content div img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  transition: all 1s ease-in-out;
+}
+
+ .programmer-site-page #work .work-content div img:hover {
+  transform: rotate(360deg) scale(1.1);
+  margin: 0.7rem;
+  opacity: 0.9;
+}
+
+ .programmer-site-page #work .work-content div div {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 1rem;
+}
+
+ .programmer-site-page #work .work-content div div h2 {
+  line-height: 1;
+}
+
+ .programmer-site-page #contact .contact-title {
+  font-size: 2rem;
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #contact .contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #contact .contact-content .fab {
+  color: #212529;
+  transition: all 0.3s ease;
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #contact .contact-content .fab:hover {
+  transform: scale(1.01);
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #contact .contact-address {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #contact .contact-address .fas {
+  color: #212529;
+  transition: all 0.3s ease;
+  /* background-color: #212529; */
+}
+.programmer-site-page #contact{
+  background-color: #f8f9fa!important;
+}
+ .programmer-site-page #contact .contact-address .fas:hover {
+  transform: scale(1.01);
+  /* background-color: #212529; */
+}
+
+ .programmer-site-page #footer {
+  background: #f8f9fa;
+  
+}
+
+ .programmer-site-page #footer .footer-content p {
+  color: #6c757d;
+  line-height: 3rem;
+}
+
+ @media (max-width: 1100px) {
+   .programmer-site-page #home .showcase .showcase-content .home-title {
+    padding-left: 4rem;
+  }
+   .programmer-site-page #about .about-content {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+   .programmer-site-page #skills .skills-content, #skills p {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+   .programmer-site-page #timeline .container > p {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+   .programmer-site-page #work .work-content, #work .container > p {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+   .programmer-site-page #work .work-content img {
+    margin-right: 2rem;
+  }
+   .programmer-site-page #contact .container > p {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+  @media (max-width: 900px) {
+   .programmer-site-page #timeline .timeline-content ul li div {
+    width: 250px;
+  }
+   .programmer-site-page #timeline .timeline-content ul li:nth-child(even) div {
+    left: -264px;
+  }
+}
+
+ @media (max-width: 768px) {
+   .programmer-site-page #home .showcase .showcase-content .home-title h1 {
+    font-size: 8rem;
+  }
+   .programmer-site-page #home .showcase .showcase-content .home-title p {
+    font-size: 2.5rem;
+    line-height: 2;
+  }
+   .programmer-site-page #about .about-content {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+   .programmer-site-page #about .about-content .about-image {
+    width: 300px;
+    margin: auto;
+    margin-top: 1rem;
+  }
+   .programmer-site-page #about .about-content .about-text {
+    margin: 1rem 1rem;
+    padding-left: 1rem;
+  }
+   .programmer-site-page #about .about-content .about-text .lead {
+    font-size: 1.2rem;
+  }
+   .programmer-site-page #about .about-content .about-text ul {
+    font-size: 1.2rem;
+  }
+}
+
+  @media (max-width: 600px) {
+   .programmer-site-page .lead {
+    font-size: 1.2rem;
+  }
+   .programmer-site-page #home .showcase .showcase-content .home-title h1 {
+    font-size: 6rem;
+  }
+   .programmer-site-page #home .showcase .showcase-content .home-title p {
+    font-size: 2rem;
+    padding-right: 1rem;
+  }
+   .programmer-site-page #skills p.lead {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+   .programmer-site-page #skills .skills-content {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+   .programmer-site-page #about .about-content .about-image {
+    display: none;
+  }
+   .programmer-site-page #timeline p.lead {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+   .programmer-site-page #timeline .timeline-content ul {
+    width: 100vw;
+  }
+   .programmer-site-page #timeline .timeline-content ul li {
+    margin-left: 20px;
+  }
+   .programmer-site-page #timeline .timeline-content ul li div {
+    width: calc(100vw - 90px);
+    transition: all 0.3s ease-in-out;
+  }
+   .programmer-site-page #timeline .timeline-content ul li:nth-child(odd) div {
+    transform: none;
+  }
+   .programmer-site-page #timeline .timeline-content ul li:nth-child(even) div {
+    left: 20px;
+    text-align: left;
+    transform: none;
+  }
+   .programmer-site-page #work p.lead {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+   .programmer-site-page #work .work-content {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+   .programmer-site-page #work .work-content div {
+    flex-direction: column;
+    text-align: center;
+  }
+   .programmer-site-page #work .work-content div img {
+    margin: auto;
+    margin-bottom: 0.5rem;
+  }
+   .programmer-site-page #work .work-content div div h2 {
+    margin-bottom: 0.5rem;
+  }
+   .programmer-site-page #contact p.lead {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+  .programmer-site-page #contact {
+    background-color: white;
+  }
+   .programmer-site-page #contact .contact-address {
+    grid-template-columns: 1fr;
+  }
+   .programmer-site-page #contact .contact-address div:first-child {
+    border-bottom: 1px solid #f8f9fa;
+  }
+}
+ .programmer-site-page .skill-rate{
+  background-color: rgba(81, 106, 204, 1) !important;
+}
